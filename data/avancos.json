@@ -1,0 +1,8 @@
+{
+  "itens": [
+    { "status": "funcionando", "titulo": "ESP32 lendo o AHT10", "texto": "kickstart.ino mostra temperatura e umidade no TFT." },
+    { "status": "em andamento", "titulo": "Repositório estufa-ia", "texto": "Base pública do maestro com agentes no Raspberry Pi." },
+    { "status": "funcionando", "titulo": "Agente radar RDC", "texto": "Leitura semanal das atualizações sobre RDCs e cannabis, publicada neste site." },
+    { "status": "próximo", "titulo": "Sensores ao vivo no site", "texto": "ESP32 e Raspberry enviando leituras para a página." }
+  ]
+}

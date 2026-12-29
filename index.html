@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NETGROWER — hub</title>
+<meta name="description" content="Hub do André Aguiar: agentes de leitura de RDC, montagens com microcontroladores e peças 3D para cultivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C120F;--bg2:#111915;--card:#151D18;--card2:#0F1612;--line:#1F2A24;--line2:#263229;--txt:#E8EFE9;--muted:#B7C4BB;--dim:#8FA096;--acc:#C6F36B;--cyan:#7FD6F5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+a{color:var(--acc)}a:hover{color:#E2FFAE}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4vw,52px);line-height:1.02;text-transform:uppercase}
+.lead{color:var(--muted);font-size:18px}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;padding:15px 26px;border-radius:999px}
+.btn:hover{color:var(--bg);background:#D6FF8A}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:18px}
+.band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec{padding:96px 0}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.head{display:flex;flex-direction:column;gap:16px;max-width:720px;margin-bottom:40px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(12,18,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.02em}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-right:20px}
+nav a:hover{color:var(--txt)}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:88px 0 64px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6vw,76px);line-height:.98;text-transform:uppercase;letter-spacing:-.01em}
+.tft{width:100%;max-width:440px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.screen{background:#050806;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.gauge{flex:1;border:1px solid #22302A;border-radius:10px;padding:14px}
+.gauge p:first-child{font-size:12px;color:var(--dim)}
+.gauge p:last-child{font-size:30px;white-space:nowrap}
+.live{animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 24px;text-align:center;font-size:13px;color:var(--dim);letter-spacing:.08em}
+.pill{border:1px solid #2B3A31;border-radius:999px;padding:8px 14px;font-size:14px}
+.feed{flex:1 1 440px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:14px;max-height:620px;overflow:auto}
+.item{background:var(--card2);border:1px solid #22302A;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.item .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.item .tag{color:var(--acc);font-weight:600}
+.item .when{color:var(--dim)}
+.item p.t{font-weight:600}
+.item p.s{color:var(--muted);font-size:14px}
+.item a{font-size:13px}
+.build{flex:1 1 340px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:14px}
+.build h3,.log h3,.part h3{font-family:'Space Grotesk',sans-serif}
+.step{flex:1 1 220px;border-top:2px solid var(--acc);padding-top:14px}
+.step p:first-child{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}
+.step p:last-child{color:var(--muted);font-size:15px}
+.log{flex:1 1 220px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:10px;border-radius:16px}
+.badge{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 10px;border-radius:999px;background:#1F2C24;color:var(--acc)}
+.part{flex:1 1 260px;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;background:#1C2620;color:var(--dim);display:flex;align-items:center;justify-content:center;font-size:14px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.part div.b{padding:20px;display:flex;flex-direction:column;gap:6px}
+.part p{color:var(--muted);font-size:15px}
+.cta{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:104px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:32px;padding-bottom:32px;font-size:14px;color:var(--dim)}
+@media (prefers-reduced-motion: reduce){.live{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#topo">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#C6F36B" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/><path d="M14 21V11M14 15c0-3 2-5 5-5M14 13c0-2.5-2-4-4.5-4"/></svg>
+NETGROWER</a>
+<nav aria-label="Seções"><a href="#rdc">Agentes RDC</a><a href="#micro">Micro</a><a href="#diario">Avanços</a><a href="#pecas">Peças 3D</a></nav>
+<a class="btn" style="padding:12px 18px;font-size:14px" href="https://github.com/Andrealves1001">GitHub</a>
+</div>
+</header>
+
+<main>
+<section id="topo" class="wrap hero">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<p class="eyebrow">Hub pessoal · cultivo, agentes e maker</p>
+<h1>Sensor, agente e filamento no mesmo lugar.</h1>
+<p class="lead" style="font-size:19px;max-width:560px">Onde eu registro meus agentes de leitura de RDC, as montagens com microcontroladores e monitoramento, e as peças 3D que imprimo para o cultivo.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<a class="btn" href="#diario">Ver últimos avanços →</a>
+<a href="#rdc" style="color:var(--txt);text-underline-offset:4px;padding:15px 8px">Radar de RDC</a>
+</div>
+</div>
+<div style="flex:1 1 400px;min-width:0;display:flex;justify-content:center">
+<div class="card tft">
+<div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:14px"><span>ESP32 · TFT 320×240</span><span style="color:var(--acc)"><span class="live">●</span> em breve ao vivo</span></div>
+<div class="screen mono">
+<div style="display:flex;gap:14px">
+<div class="gauge"><p>TEMP</p><p style="color:var(--acc)">--,-°C</p></div>
+<div class="gauge"><p>UMIDADE</p><p style="color:var(--cyan)">--%</p></div>
+</div>
+<svg viewBox="0 0 300 70" style="width:100%;height:70px" aria-hidden="true"><polyline points="0,50 30,46 60,48 90,38 120,40 150,30 180,34 210,26 240,30 270,22 300,24" fill="none" stroke="#C6F36B" stroke-width="2"/><polyline points="0,30 30,34 60,30 90,36 120,32 150,40 180,36 210,42 240,38 270,44 300,40" fill="none" stroke="#7FD6F5" stroke-width="2"/></svg>
+<p style="font-size:12px;color:var(--dim)">AHT10 · I2C 21/22</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="ticker mono">ESP32 · AHT10 · Raspberry Pi 4 · PlatformIO · Agentes Claude · Impressão 3D · RDC / Anvisa</div>
+
+<section id="rdc" class="wrap sec" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<p class="eyebrow">Agentes · Radar RDC</p>
+<h2 class="h2">Um agente lê a regulação por mim.</h2>
+<p class="lead">Toda semana ele acompanha as RDCs e as atualizações sobre cannabis, resume o que mudou e publica aqui, com link para a fonte.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><span class="pill">1 · Coletar</span><span class="pill">2 · Ler</span><span class="pill">3 · Resumir</span><span class="pill">4 · Publicar</span></div>
+<p class="mono" style="font-size:13px;color:var(--dim)" id="rdc-updated">carregando…</p>
+<p style="font-size:13px;color:var(--dim)">Resumos automáticos, informativos. Sempre confira a norma na fonte oficial.</p>
+</div>
+<div class="card feed" id="rdc-feed" aria-live="polite"></div>
+</section>
+
+<section id="micro" class="band">
+<div class="wrap sec">
+<div class="head">
+<p class="eyebrow">Micro & monitoramento</p>
+<h2 class="h2">Um maestro, vários agentes, sensores de verdade.</h2>
+<p class="lead">As montagens que dão olhos e mãos para a estufa: medir o ambiente, decidir com IA e acionar relés e bomba.</p>
+</div>
+<div class="row" style="margin-bottom:40px">
+<article class="card build">
+<p class="mono" style="font-size:12px;color:var(--acc)">BUILD 01 · ESP32</p>
+<h3 style="font-size:26px">Dashboard de clima</h3>
+<p style="color:var(--muted)">ESP32 com sensor AHT10 no I2C (pinos 21/22) e tela TFT 320×240. Leitura no display e na serial.</p>
+<p class="mono" style="font-size:13px;color:var(--dim)">PlatformIO · TFT_eSPI · kickstart.ino</p>
+<a href="https://github.com/Andrealves1001/esp32" style="font-size:14px">Andrealves1001/esp32 →</a>
+</article>
+<article class="card build">
+<p class="mono" style="font-size:12px;color:var(--acc)">BUILD 02 · ESTUFA IA</p>
+<h3 style="font-size:26px">Maestro de agentes</h3>
+<p style="color:var(--muted)">Raspberry Pi 4, webcam, sensor DHT, umidade do solo, relés e bomba, orquestrados pelo Claude como maestro.</p>
+<p class="mono" style="font-size:13px;color:var(--dim)">Pi 4 · Python · Claude</p>
+<a href="https://github.com/Andrealves1001/estufa-ia" style="font-size:14px">Andrealves1001/estufa-ia →</a>
+</article>
+</div>
+<div class="row" style="gap:12px">
+<div class="step"><p>Medir</p><p>Temperatura, umidade do ar e do solo.</p></div>
+<div class="step"><p>Ver</p><p>Webcam registrando a planta.</p></div>
+<div class="step"><p>Decidir</p><p>Agentes analisam e o maestro decide.</p></div>
+<div class="step"><p>Agir</p><p>Relés, bomba e luz acionados.</p></div>
+</div>
+</div>
+</section>
+
+<section id="diario" class="wrap sec">
+<div class="head" style="margin-bottom:36px">
+<p class="eyebrow">Diário de avanços</p>
+<h2 class="h2">O que já funciona, o que vem depois.</h2>
+</div>
+<div class="row" id="log" style="gap:18px"></div>
+</section>
+
+<section id="pecas" class="band">
+<div class="wrap sec">
+<div class="head">
+<p class="eyebrow">Peças 3D</p>
+<h2 class="h2">Impresso aqui, feito para o grow.</h2>
+<p class="lead">Peças que imprimo para o cultivo indoor, com envio para todo o Brasil.</p>
+</div>
+<div class="row">
+<article class="card part"><div class="ph">Foto · adaptador de duto</div><div class="b"><h3>Adaptadores de duto</h3><p>Encaixes entre exaustor, filtro e tenda. [MEDIDAS] · [PREÇO]</p></div></article>
+<article class="card part"><div class="ph">Foto · adaptador de cooler</div><div class="b"><h3>Adaptadores de cooler</h3><p>Coolers de PC direcionando ar na tenda. [MEDIDAS] · [PREÇO]</p></div></article>
+<article class="card part"><div class="ph">Foto · peça glow</div><div class="b"><h3>Linha fosforescente</h3><p>Carrega com a luz do grow e brilha quando ela apaga. [PREÇO]</p></div></article>
+<article class="card part"><div class="ph">Foto · case do ESP32</div><div class="b"><h3>Cases para os micros</h3><p>Caixas para ESP32, sensor e tela das montagens. [PREÇO]</p></div></article>
+</div>
+</div>
+</section>
+
+<section class="wrap cta">
+<p class="eyebrow">Construído em público</p>
+<h2 class="h2" style="font-size:clamp(32px,5vw,60px);max-width:880px">Código aberto, montagem documentada, erro registrado.</h2>
+<p class="lead" style="max-width:620px">Os repositórios são públicos. Se algo daqui ajudar no seu cultivo, use, copie e me conte.</p>
+<a class="btn" href="https://github.com/Andrealves1001">Ver no GitHub →</a>
+</section>
+</main>
+
+<footer style="border-top:1px solid var(--line)">
+<div class="wrap">
+<p><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--txt)">NETGROWER</span> · hub do André Aguiar</p>
+<p>Conteúdo técnico e informativo. Respeite a legislação local.</p>
+</div>
+</footer>
+
+<script>
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function safeUrl(u){ try{ var x=new URL(u); return (x.protocol==='https:'||x.protocol==='http:') ? x.href : null; }catch(e){ return null; } }
+
+fetch('data/rdc.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+  var feed=document.getElementById('rdc-feed');
+  document.getElementById('rdc-updated').textContent='última leitura do agente: '+(d.atualizado_em||'—');
+  (d.itens||[]).forEach(function(it){
+    var box=el('article','item'), meta=el('div','meta');
+    meta.appendChild(el('span','tag',it.tag)); meta.appendChild(el('span','when',it.data));
+    box.appendChild(meta); box.appendChild(el('p','t',it.titulo)); box.appendChild(el('p','s',it.resumo));
+    var u=safeUrl(it.fonte); if(u){ var a=el('a',null,'ver fonte →'); a.href=u; a.target='_blank'; a.rel='noopener noreferrer'; box.appendChild(a); }
+    feed.appendChild(box);
+  });
+}).catch(function(){
+  document.getElementById('rdc-updated').textContent='não foi possível carregar o feed agora.';
+});
+
+fetch('data/avancos.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+  var log=document.getElementById('log');
+  (d.itens||[]).forEach(function(it){
+    var c=el('article','card log');
+    c.appendChild(el('span','badge',it.status)); c.appendChild(el('h3',null,it.titulo)); c.appendChild(el('p',null,it.texto));
+    c.lastChild.style.cssText='color:var(--muted);font-size:15px'; c.children[1].style.fontSize='20px';
+    log.appendChild(c);
+  });
+}).catch(function(){});
+</script>
+</body>
+</html>
