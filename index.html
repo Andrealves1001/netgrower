@@ -60,7 +60,8 @@ nav a:hover{color:var(--txt)}
 .part{flex:1 1 260px;min-width:0;overflow:hidden;display:flex;flex-direction:column}
 .ph{aspect-ratio:4/3;background:#1C2620;color:var(--dim);display:flex;align-items:center;justify-content:center;font-size:14px}
 .ph img{width:100%;height:100%;object-fit:cover}
-.part div.b{padding:20px;display:flex;flex-direction:column;gap:6px}
+.part div.b{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.part .btn{margin-top:auto!important}
 .part p{color:var(--muted);font-size:15px}
 .cta{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:104px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:32px;padding-bottom:32px;font-size:14px;color:var(--dim)}
@@ -164,14 +165,9 @@ NETGROWER</a>
 <div class="head">
 <p class="eyebrow">Peças 3D</p>
 <h2 class="h2">Impresso aqui, feito para o grow.</h2>
-<p class="lead">Peças que imprimo para o cultivo indoor, com envio para todo o Brasil.</p>
+<p class="lead">Peças que imprimo para o cultivo indoor, vendidas pelo Mercado Livre com envio para todo o Brasil.</p>
 </div>
-<div class="row">
-<article class="card part"><div class="ph">Foto · adaptador de duto</div><div class="b"><h3>Adaptadores de duto</h3><p>Encaixes entre exaustor, filtro e tenda. [MEDIDAS] · [PREÇO]</p></div></article>
-<article class="card part"><div class="ph">Foto · adaptador de cooler</div><div class="b"><h3>Adaptadores de cooler</h3><p>Coolers de PC direcionando ar na tenda. [MEDIDAS] · [PREÇO]</p></div></article>
-<article class="card part"><div class="ph">Foto · peça glow</div><div class="b"><h3>Linha fosforescente</h3><p>Carrega com a luz do grow e brilha quando ela apaga. [PREÇO]</p></div></article>
-<article class="card part"><div class="ph">Foto · case do ESP32</div><div class="b"><h3>Cases para os micros</h3><p>Caixas para ESP32, sensor e tela das montagens. [PREÇO]</p></div></article>
-</div>
+<div class="row" id="pecas-list"></div>
 </div>
 </section>
 
@@ -215,6 +211,21 @@ fetch('data/avancos.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 
     c.appendChild(el('span','badge',it.status)); c.appendChild(el('h3',null,it.titulo)); c.appendChild(el('p',null,it.texto));
     c.lastChild.style.cssText='color:var(--muted);font-size:15px'; c.children[1].style.fontSize='20px';
     log.appendChild(c);
+  });
+}).catch(function(){});
+
+fetch('data/pecas.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+  var list=document.getElementById('pecas-list');
+  (d.itens||[]).forEach(function(it){
+    var c=el('article','card part'), ph=el('div','ph'), foto=safeUrl(it.foto), link=safeUrl(it.link);
+    if(foto){ var img=el('img'); img.src=foto; img.alt=it.titulo; img.loading='lazy'; ph.style.background='#fff'; img.style.objectFit='contain'; ph.appendChild(img); }
+    else { ph.textContent='Em breve'; }
+    c.appendChild(ph);
+    var b=el('div','b'); b.appendChild(el('h3',null,it.titulo)); b.appendChild(el('p',null,it.texto));
+    if(it.preco){ var p=el('p',null,it.preco); p.style.cssText='color:var(--txt);font-family:\'Space Grotesk\',sans-serif;font-size:22px;font-weight:700;margin-top:4px'; b.appendChild(p); }
+    if(link){ var a=el('a','btn','Comprar no Mercado Livre'); a.href=link; a.target='_blank'; a.rel='noopener noreferrer'; a.style.cssText='margin-top:10px;text-align:center;padding:12px 16px;font-size:14px'; b.appendChild(a); }
+    else { var s=el('span','badge','em breve'); s.style.marginTop='8px'; b.appendChild(s); }
+    c.appendChild(b); list.appendChild(c);
   });
 }).catch(function(){});
 </script>

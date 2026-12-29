@@ -1,0 +1,32 @@
+{
+  "itens": [
+    {
+      "titulo": "Adaptador Ventoinha 120mm Para Duto 3 Polegadas",
+      "texto": "Liga uma ventoinha de PC de 120 mm a duto de 3\". Frete grátis.",
+      "preco": "R$ 34,90",
+      "foto": "https://http2.mlstatic.com/D_Q_NP_859159-MLB124138453483_122026-R-adaptador-ventoinha-120mm-para-duto-3-polegadas.webp",
+      "link": "https://produto.mercadolivre.com.br/MLB-8192132170"
+    },
+    {
+      "titulo": "Adaptador Ventoinha 120mm Para Duto 100mm",
+      "texto": "Liga uma ventoinha de PC de 120 mm a duto de 100 mm.",
+      "preco": "R$ 29,90",
+      "foto": "https://http2.mlstatic.com/D_Q_NP_678479-MLB120029355651_102026-R-adaptador-ventoinha-120mm-para-duto-100mm.webp",
+      "link": "https://produto.mercadolivre.com.br/MLB-7821419634"
+    },
+    {
+      "titulo": "Linha fosforescente",
+      "texto": "Peças que carregam com a luz do grow e brilham quando ela apaga.",
+      "preco": "",
+      "foto": "",
+      "link": ""
+    },
+    {
+      "titulo": "Cases para os micros",
+      "texto": "Caixas para ESP32, sensor e tela das montagens.",
+      "preco": "",
+      "foto": "",
+      "link": ""
+    }
+  ]
+}
