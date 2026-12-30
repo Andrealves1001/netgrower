@@ -1,5 +1,7 @@
 # NETGROWER — hub
 
+**No ar em https://www.netgrower.com.br**
+
 Site estático (GitHub Pages) com:
 
 - **Radar RDC**: feed lido de `data/rdc.json`, atualizado toda semana por um agente.
